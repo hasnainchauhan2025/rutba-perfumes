@@ -1,0 +1,25 @@
+{
+  "overview": "RUTBA is a premium luxury perfume e-commerce platform with a cinematic dark aesthetic, featuring a full shopping experience, admin panel, and AI-powered fragrance recommendations.",
+  "features": [
+    "Cinematic luxury homepage with hero, featured products, brand story",
+    "Advanced shop page with filters, sorting, and wishlist",
+    "Product detail with fragrance notes visualization",
+    "Shopping cart with Stripe checkout",
+    "User authentication and account dashboard",
+    "Admin panel with product/order/popup management",
+    "Smart popup marketing campaign system",
+    "AI fragrance recommendation quiz",
+    "Analytics dashboard"
+  ],
+  "category": "e-commerce",
+  "tags": [
+    "luxury",
+    "perfume",
+    "e-commerce",
+    "dark-theme",
+    "admin-panel",
+    "stripe",
+    "ai-recommendations"
+  ],
+  "last_updated": "2026-05-08T11:24:50.890Z"
+}

@@ -1,0 +1,395 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserId = principal;
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type TopProduct = 
+ record {
+   productId: ProductId;
+   productName: text;
+   totalRevenue: nat;
+   totalSold: nat;
+ };
+type Timestamp = int;
+type StripeSessionStatus = 
+ variant {
+   completed: record {
+                response: text;
+                userPrincipal: opt text;
+              };
+   failed: record {error: text;};
+ };
+type StripeConfiguration = 
+ record {
+   allowedCountries: vec text;
+   secretKey: text;
+ };
+type ShoppingItem = 
+ record {
+   currency: text;
+   priceInCents: nat;
+   productDescription: text;
+   productName: text;
+   quantity: nat;
+ };
+type ShippingAddress = 
+ record {
+   addressLine1: text;
+   addressLine2: text;
+   city: text;
+   country: text;
+   fullName: text;
+   phone: text;
+   postalCode: text;
+   state: text;
+ };
+type ReviewInput = 
+ record {
+   comment: text;
+   productId: ProductId;
+   rating: nat;
+ };
+type ReviewId = nat;
+type Review = 
+ record {
+   comment: text;
+   createdAt: Timestamp;
+   id: ReviewId;
+   productId: ProductId;
+   rating: nat;
+   userId: UserId;
+   userName: text;
+ };
+type QuizResult = 
+ record {
+   answers: vec QuizAnswer;
+   createdAt: Timestamp;
+   id: QuizId;
+   recommendedProductIds: vec ProductId;
+   userId: UserId;
+ };
+type QuizId = nat;
+type QuizAnswerInput = 
+ record {
+   answer: text;
+   questionId: text;
+ };
+type QuizAnswer = 
+ record {
+   answer: text;
+   questionId: text;
+ };
+type ProductVariant = 
+ record {
+   price: nat;
+   sizeml: nat;
+   sku: text;
+   stock: nat;
+ };
+type ProductInput = 
+ record {
+   bestseller: bool;
+   category: text;
+   description: text;
+   featured: bool;
+   fragranceFamily: text;
+   fragranceNotes: FragranceNotes;
+   gender: text;
+   images: vec ExternalBlob;
+   limitedEdition: bool;
+   name: text;
+   scheduledLaunchAt: opt Timestamp;
+   seoDescription: text;
+   seoTitle: text;
+   shortDescription: text;
+   slug: text;
+   tags: vec text;
+   variants: vec ProductVariant;
+ };
+type ProductId = nat;
+type Product = 
+ record {
+   bestseller: bool;
+   category: text;
+   createdAt: Timestamp;
+   description: text;
+   featured: bool;
+   fragranceFamily: text;
+   fragranceNotes: FragranceNotes;
+   gender: text;
+   id: ProductId;
+   images: vec ExternalBlob;
+   limitedEdition: bool;
+   name: text;
+   scheduledLaunchAt: opt Timestamp;
+   seoDescription: text;
+   seoTitle: text;
+   shortDescription: text;
+   slug: text;
+   tags: vec text;
+   variants: vec ProductVariant;
+ };
+type PopupTarget = 
+ variant {
+   AllUsers;
+   DesktopOnly;
+   MobileOnly;
+   NewVisitors;
+   ReturningUsers;
+ };
+type PopupInput = 
+ record {
+   description: text;
+   displayDelaySeconds: nat;
+   enabled: bool;
+   expiresAt: opt Timestamp;
+   frequencyHours: nat;
+   image: opt ExternalBlob;
+   productId: opt ProductId;
+   startsAt: opt Timestamp;
+   target: PopupTarget;
+   title: text;
+ };
+type PopupId = nat;
+type Popup = 
+ record {
+   clicks: nat;
+   createdAt: Timestamp;
+   description: text;
+   displayDelaySeconds: nat;
+   enabled: bool;
+   expiresAt: opt Timestamp;
+   frequencyHours: nat;
+   id: PopupId;
+   image: opt ExternalBlob;
+   impressions: nat;
+   productId: opt ProductId;
+   startsAt: opt Timestamp;
+   target: PopupTarget;
+   title: text;
+   updatedAt: Timestamp;
+ };
+type OrderStatus = 
+ variant {
+   Cancelled;
+   Delivered;
+   Packed;
+   Pending;
+   Processing;
+   Shipped;
+ };
+type OrderItem = 
+ record {
+   productId: ProductId;
+   productName: text;
+   quantity: nat;
+   sizeml: nat;
+   unitPrice: nat;
+ };
+type OrderInput = 
+ record {
+   couponCode: opt text;
+   items: vec OrderItem;
+   paymentMethod: text;
+   shippingAddress: ShippingAddress;
+ };
+type OrderId = nat;
+type Order = 
+ record {
+   couponCode: opt text;
+   createdAt: Timestamp;
+   discount: nat;
+   id: OrderId;
+   items: vec OrderItem;
+   paymentMethod: text;
+   shippingAddress: ShippingAddress;
+   status: OrderStatus;
+   stripeSessionId: opt text;
+   subtotal: nat;
+   tax: nat;
+   total: nat;
+   updatedAt: Timestamp;
+   userId: UserId;
+ };
+type LowStockAlert = 
+ record {
+   currentStock: nat;
+   productId: ProductId;
+   productName: text;
+   sizeml: nat;
+ };
+type FragranceNotes = 
+ record {
+   base: vec text;
+   middle: vec text;
+   top: vec text;
+ };
+type ExternalBlob = blob;
+type DiscountType = 
+ variant {
+   Fixed;
+   Percentage;
+ };
+type CouponValidation = 
+ record {
+   discountType: opt DiscountType;
+   discountValue: opt nat;
+   errorMessage: opt text;
+   valid: bool;
+ };
+type CouponInput = 
+ record {
+   active: bool;
+   code: text;
+   discountType: DiscountType;
+   discountValue: nat;
+   expiresAt: opt Timestamp;
+   maxUses: opt nat;
+   minOrderAmount: nat;
+ };
+type CouponId = nat;
+type Coupon = 
+ record {
+   active: bool;
+   code: text;
+   createdAt: Timestamp;
+   discountType: DiscountType;
+   discountValue: nat;
+   expiresAt: opt Timestamp;
+   id: CouponId;
+   maxUses: opt nat;
+   minOrderAmount: nat;
+   usedCount: nat;
+ };
+type CartItemInput = 
+ record {
+   productId: ProductId;
+   productName: text;
+   quantity: nat;
+   sizeml: nat;
+   unitPrice: nat;
+ };
+type CartItem = 
+ record {
+   productId: ProductId;
+   productName: text;
+   quantity: nat;
+   sizeml: nat;
+   unitPrice: nat;
+ };
+type Cart = 
+ record {
+   items: vec CartItem;
+   updatedAt: Timestamp;
+   userId: UserId;
+ };
+type AdminAnalytics = 
+ record {
+   cancelledOrders: nat;
+   deliveredOrders: nat;
+   lowStockAlerts: vec LowStockAlert;
+   pendingOrders: nat;
+   processingOrders: nat;
+   topProducts: vec TopProduct;
+   totalOrders: nat;
+   totalRevenue: nat;
+ };
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  addProduct: (input: ProductInput) -> (Product);
+  addReview: (input: ReviewInput, userName: text) -> (Review);
+  addToCart: (item: CartItemInput) -> (Cart);
+  addToWishlist: (productId: ProductId) -> ();
+  adminCreateCoupon: (input: CouponInput) -> (Coupon);
+  adminCreatePopup: (input: PopupInput) -> (Popup);
+  adminDeleteCoupon: (code: text) -> ();
+  adminDeletePopup: (id: PopupId) -> (bool);
+  adminDeleteReview: (id: ReviewId) -> (bool);
+  adminListCoupons: () -> (vec Coupon);
+  adminListOrders: () -> (vec Order);
+  adminListPopups: () -> (vec Popup);
+  adminUpdateOrderStatus: (id: OrderId, status: OrderStatus) -> (opt Order);
+  adminUpdatePopup: (id: PopupId, input: PopupInput) -> (opt Popup);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  callAiRecommendation: (requestBody: text) -> (text);
+  clearCart: () -> ();
+  createCheckoutSession: (items: vec ShoppingItem, successUrl: text,
+   cancelUrl: text) -> (text);
+  createOrder: (input: OrderInput, discount: nat) -> (Order);
+  deleteProduct: (id: ProductId) -> (bool);
+  getActivePopups: () -> (vec Popup) query;
+  getAdminAnalytics: () -> (AdminAnalytics);
+  getCallerUserRole: () -> (UserRole) query;
+  getCart: () -> (Cart) query;
+  getMyQuizResult: () -> (opt QuizResult) query;
+  getOrder: (id: OrderId) -> (opt Order) query;
+  getProduct: (id: ProductId) -> (opt Product) query;
+  getProductReviews: (productId: ProductId) -> (vec Review) query;
+  getStripeSessionStatus: (sessionId: text) -> (StripeSessionStatus);
+  getUserOrders: () -> (vec Order) query;
+  getWishlist: () -> (vec ProductId) query;
+  isCallerAdmin: () -> (bool) query;
+  isStripeConfigured: () -> (bool) query;
+  listFeaturedProducts: () -> (vec Product) query;
+  listProducts: () -> (vec Product) query;
+  recordPopupClick: (id: PopupId) -> ();
+  recordPopupImpression: (id: PopupId) -> ();
+  removeFromCart: (productId: ProductId, sizeml: nat) -> (Cart);
+  removeFromWishlist: (productId: ProductId) -> ();
+  seedSampleData: () -> (text);
+  setOrderStripeSession: (id: OrderId, sessionId: text) -> (opt Order);
+  setStripeConfiguration: (config: StripeConfiguration) -> ();
+  submitQuizAnswers: (answers: vec QuizAnswerInput, recommendedProductIds:
+   vec ProductId) -> (QuizResult);
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+  updateCartItem: (productId: ProductId, sizeml: nat, quantity: nat) ->
+   (Cart);
+  updateProduct: (id: ProductId, input: ProductInput) -> (opt Product);
+  validateCoupon: (code: text, orderAmount: nat) -> (CouponValidation) query;
+}

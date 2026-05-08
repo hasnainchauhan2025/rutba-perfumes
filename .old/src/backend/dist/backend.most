@@ -1,0 +1,230 @@
+// Version: 1.0.0
+type CartItem__1044444615 =
+  {
+    productId : ProductId__160010635;
+    productName : Text;
+    quantity : Nat;
+    sizeml : Nat;
+    unitPrice : Nat
+  };
+type Cart__949090555 =
+  {
+    items : [CartItem__1044444615];
+    updatedAt : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type CouponId__915196364 = Nat;
+type Coupon__463451622 =
+  {
+    active : Bool;
+    code : Text;
+    createdAt : Timestamp__301639476;
+    discountType : DiscountType__183395310;
+    discountValue : Nat;
+    expiresAt : ?Timestamp__301639476;
+    id : CouponId__915196364;
+    maxUses : ?Nat;
+    minOrderAmount : Nat;
+    usedCount : Nat
+  };
+type Data__159895909<T> = {var count : Nat__490723111; elements : [var ?T]};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DiscountType__183395310 = {#Fixed; #Percentage};
+type ExternalBlob__671167343 = Blob;
+type FragranceNotes__29330719 =
+  {base : [Text]; middle : [Text]; top : [Text]};
+type Int__270357528 = Int__616954475;
+type Int__616954475 = Int;
+type Internal__667636161<T> =
+  {children : [var ?Node__92254746<T>]; data : Data__159895909<T>};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__520550824<T> = {data : Data__159895909<T>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Node__92254746<T> =
+  {#internal : Internal__667636161<T>; #leaf : Leaf__520550824<T>};
+type OrderId__197865225 = Nat;
+type OrderItem__970180480 =
+  {
+    productId : ProductId__160010635;
+    productName : Text;
+    quantity : Nat;
+    sizeml : Nat;
+    unitPrice : Nat
+  };
+type OrderStatus__591380551 =
+  {#Cancelled; #Delivered; #Packed; #Pending; #Processing; #Shipped};
+type Order__720360493 =
+  {
+    couponCode : ?Text;
+    createdAt : Timestamp__301639476;
+    discount : Nat;
+    id : OrderId__197865225;
+    items : [OrderItem__970180480];
+    paymentMethod : Text;
+    shippingAddress : ShippingAddress__979214524;
+    status : OrderStatus__591380551;
+    stripeSessionId : ?Text;
+    subtotal : Nat;
+    tax : Nat;
+    total : Nat;
+    updatedAt : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type PopupId__39689968 = Nat;
+type PopupTarget__373452238 =
+  {#AllUsers; #DesktopOnly; #MobileOnly; #NewVisitors; #ReturningUsers};
+type Popup__168777672 =
+  {
+    clicks : Nat;
+    createdAt : Timestamp__301639476;
+    description : Text;
+    displayDelaySeconds : Nat;
+    enabled : Bool;
+    expiresAt : ?Timestamp__301639476;
+    frequencyHours : Nat;
+    id : PopupId__39689968;
+    image : ?ExternalBlob__671167343;
+    impressions : Nat;
+    productId : ?ProductId__160010635;
+    startsAt : ?Timestamp__301639476;
+    target : PopupTarget__373452238;
+    title : Text;
+    updatedAt : Timestamp__301639476
+  };
+type ProductId__160010635 = Nat;
+type ProductVariant__143738363 =
+  {price : Nat; sizeml : Nat; sku : Text; stock : Nat};
+type Product__247116600 =
+  {
+    bestseller : Bool;
+    category : Text;
+    createdAt : Timestamp__301639476;
+    description : Text;
+    featured : Bool;
+    fragranceFamily : Text;
+    fragranceNotes : FragranceNotes__29330719;
+    gender : Text;
+    id : ProductId__160010635;
+    images : [ExternalBlob__671167343];
+    limitedEdition : Bool;
+    name : Text;
+    scheduledLaunchAt : ?Timestamp__301639476;
+    seoDescription : Text;
+    seoTitle : Text;
+    shortDescription : Text;
+    slug : Text;
+    tags : [Text];
+    variants : [ProductVariant__143738363]
+  };
+type QuizAnswer__697195011 = {answer : Text; questionId : Text};
+type QuizId__438791917 = Nat;
+type QuizResult__84614529 =
+  {
+    answers : [QuizAnswer__697195011];
+    createdAt : Timestamp__301639476;
+    id : QuizId__438791917;
+    recommendedProductIds : [ProductId__160010635];
+    userId : UserId__158757552
+  };
+type ReviewId__496285678 = Nat;
+type Review__1059295586 =
+  {
+    comment : Text;
+    createdAt : Timestamp__301639476;
+    id : ReviewId__496285678;
+    productId : ProductId__160010635;
+    rating : Nat;
+    userId : UserId__158757552;
+    userName : Text
+  };
+type Set__532252804<T> = Set__710576254<T>;
+type Set__710576254<T> =
+  {var root : Node__92254746<T>; var size : Nat__490723111};
+type ShippingAddress__979214524 =
+  {
+    addressLine1 : Text;
+    addressLine2 : Text;
+    city : Text;
+    country : Text;
+    fullName : Text;
+    phone : Text;
+    postalCode : Text;
+    state : Text
+  };
+type StripeConfiguration__87721349 =
+  {allowedCountries : [Text]; secretKey : Text};
+type Time__796480547 = Int__270357528;
+type Time__900049286 = Time__796480547;
+type Timestamp__301639476 = Time__900049286;
+type UserId__158757552 = Principal;
+type UserRole__1073662873 = {#admin; #guest; #user};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1073662873>
+    };
+  stable carts :
+    {
+      var root : Node__46230540<UserId__158757552, Cart__949090555>;
+      var size : Nat__490723111
+    };
+  stable counters :
+    {
+      var nextCouponId : Nat;
+      var nextOrderId : Nat;
+      var nextPopupId : Nat;
+      var nextProductId : Nat;
+      var nextQuizId : Nat;
+      var nextReviewId : Nat
+    };
+  stable coupons :
+    {
+      var root : Node__46230540<Text, Coupon__463451622>;
+      var size : Nat__490723111
+    };
+  stable orders :
+    {
+      var root : Node__46230540<OrderId__197865225, Order__720360493>;
+      var size : Nat__490723111
+    };
+  stable popups :
+    {
+      var root : Node__46230540<PopupId__39689968, Popup__168777672>;
+      var size : Nat__490723111
+    };
+  stable products :
+    {
+      var root : Node__46230540<ProductId__160010635, Product__247116600>;
+      var size : Nat__490723111
+    };
+  stable quizResults :
+    {
+      var root : Node__46230540<UserId__158757552, QuizResult__84614529>;
+      var size : Nat__490723111
+    };
+  stable reviews :
+    {
+      var root : Node__46230540<ReviewId__496285678, Review__1059295586>;
+      var size : Nat__490723111
+    };
+  stable seedState : {var seeded : Bool};
+  stable var stripeConfiguration : ?StripeConfiguration__87721349;
+  stable wishlists :
+    {
+      var root :
+        Node__46230540<UserId__158757552,
+                        Set__532252804<ProductId__160010635>>;
+      var size : Nat__490723111
+    }
+};
